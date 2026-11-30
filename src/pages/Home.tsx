@@ -65,6 +65,7 @@ const career = [
   { company: '개인 학습', role: '풀스택 독학', period: '2024.07 ~ 2025.11', line: 'React, Node.js, MongoDB로 영화 정보 서비스 개발', more: '강의에 없던 회원 탈퇴, 중복 이메일 처리를 직접 추가' },
   { company: '지인 회사', role: '아르바이트 (비개발)', period: '2024.07 ~ 2024.11', line: '교통신호제어기 유지보수 지원', more: '개인 학습과 병행' },
   { company: '티에이케이정보시스템', role: 'SM2팀 주임', period: '2022.04 ~ 2024.07', line: '인사·급여·근태·구매·물류 ERP 구축과 유지보수', more: 'MS-SQL, Oracle 프로시저 100여 개와 SAP ABAP 수출 모듈' },
+  { company: '새연에스엔에스', role: 'RPA 운영/개발팀 사원', period: '2020.11 ~ 2021.11', line: 'EY한영회계법인 HR·BD·Assurance팀 RPA 개발과 운영(Peon)', more: '봇 6대, RPA 업무 43개를 혼자 운영하고 그중 10개는 직접 개발' },
 ]
 
 const credentials = [
@@ -112,7 +113,7 @@ export default function Home() {
               <div className="hero__text span-5">
                 <h1 id="hero-h">업무 시스템부터 서비스까지 만드는 개발자</h1>
                 <p className="hero__lead">
-                  인사·급여 ERP를 Java/Spring과 SQL로 3년간 만들었고, 지금은 직접 기획한 서비스를 React로 만들어 운영합니다.
+                  RPA 업무 자동화 1년, Java/Spring과 SQL로 만든 인사·급여 ERP 2년 10개월을 거쳐, 지금은 직접 기획한 서비스를 React로 만들어 운영합니다.
                 </p>
                 <ul className="hero-contact">
                   <li>
@@ -128,7 +129,7 @@ export default function Home() {
                 </ul>
                 <a className="link hero-more" href="#work">프로젝트 보기</a>
                 <dl className="hero__facts">
-                  <div><dt>실무 경력</dt><dd>약 3년</dd></div>
+                  <div><dt>실무 경력</dt><dd>3년 10개월</dd></div>
                   <div><dt>실무 프로젝트</dt><dd>{company.length}건</dd></div>
                   <div><dt>SQL 프로시저</dt><dd>100여 개</dd></div>
                 </dl>

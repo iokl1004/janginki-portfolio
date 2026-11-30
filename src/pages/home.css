@@ -49,7 +49,7 @@
 /* 휴대폰: 기술 카드는 로고와 사용처만 */
 @media (max-width: 639px) { .stack-col > p { display: none; } }
 
-/* 휴대폰 첫 화면: 숫자 세 개는 접고 화면 그림에 자리를 줍니다 (리드 문장에 3년이 있음) */
+/* 휴대폰 첫 화면: 숫자 세 개는 접고 화면 그림에 자리를 줍니다 (리드 문장에 경력이 있음) */
 @media (max-width: 639px) { .hero__facts { display: none; } }
 
 /* 소개: 이메일과 GitHub, 각각 복사 버튼 */
@@ -94,9 +94,9 @@
 .develop > a:hover > img { transform: scale(1.03); }
 .hero-slides__fact { display: block; font-size: var(--t-small); font-weight: 400; color: var(--muted); }
 
-/* 경력과 자격: 두 열이 행을 함께 써서 줄과 구분선 높이가 맞습니다 (제목 1줄 + 4행) */
-.cv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(4, auto); column-gap: var(--s-5); }
-.cv__col { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+/* 경력과 자격: 두 열이 행을 함께 써서 줄과 구분선 높이가 맞습니다 (제목 1줄 + 5행, 경력 5개) */
+.cv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(5, auto); column-gap: var(--s-5); }
+.cv__col { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
 .cv__col > .rows { display: contents; }
 .cv__col .rows > li { padding-block: var(--s-4); align-content: start; }
 .cv__label { font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin: 0; padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
