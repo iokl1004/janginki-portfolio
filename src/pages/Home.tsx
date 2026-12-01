@@ -50,7 +50,7 @@ const stackGroups = [
     name: '검증과 배포',
     icons: [['github-actions', 'GitHub Actions'], ['vitest', 'Vitest'], ['playwright', 'Playwright'], ['git', 'Git'], ['subversion', 'SVN']],
     line: '실무 형상관리는 SVN, 지금은 Git과 GitHub Actions를 씁니다.',
-    used: [['책있나', '단위 테스트 186개'], ['책있나', '화면 테스트 8개'], ['memoir', '통합 테스트 15개']],
+    used: [['책있나', '단위 테스트 186개'], ['책있나', '화면 테스트 8개'], ['memoir', '통합 테스트 31개']],
   },
   {
     name: 'AI 도구',

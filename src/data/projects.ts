@@ -7,6 +7,10 @@ import bookDetail from '../assets/projects/booknearby-detail.jpg'
 import memoirHome from '../assets/projects/memoir-home.jpg'
 import memoirSearch from '../assets/projects/memoir-search.jpg'
 import memoirTodo from '../assets/projects/memoir-todo.jpg'
+import memoirSync from '../assets/projects/memoir-sync.jpg'
+import memoirShare from '../assets/projects/memoir-share.jpg'
+import memoirAdmin from '../assets/projects/memoir-admin.jpg'
+import memoirAdminInquiry from '../assets/projects/memoir-admin-inquiry.jpg'
 // 휴대폰과 작은 카드용 720px 사본 (홈 화면에서 srcset으로 사용)
 import movieHomeSm from '../assets/projects/movie-home-720.jpg'
 import bookSearchSm from '../assets/projects/booknearby-search-720.jpg'
@@ -102,10 +106,10 @@ export const projects: Project[] = [
     kind: 'personal',
     featured: 2,
     title: 'memoir (섹션별 메모 웹앱)',
-    period: '2026.11',
+    period: '2026.11 ~ 2026.12',
     role: '1인 개발 / 기획·디자인·프론트엔드·DB 설계·배포',
     summary:
-      '섹션을 트리로 나눠 메모를 쓰고 키워드와 작성일로 다시 찾는 메모 웹앱. Spring Boot로 만든 뒤, 무료 배포 문제로 배포 직전에 백엔드를 Supabase + Vercel로 옮겼습니다. 이후 오프라인 편집, Windows PC 앱, 가입 없이 써 보는 체험 모드까지 넓혔습니다.',
+      '섹션을 트리로 나눠 메모를 쓰고 키워드와 작성일로 다시 찾는 메모 웹앱. Spring Boot로 만든 뒤, 무료 배포 문제로 배포 직전에 백엔드를 Supabase + Vercel로 옮겼습니다. 이후 오프라인 편집, Windows PC 앱, 가입 없이 써 보는 체험 모드, 웹소켓 실시간 동기화와 공유 링크, 2단계 인증을 거는 관리자 화면과 문의 처리까지 넓혔습니다.',
     headline: { label: '배포 직전 백엔드 전환', value: 'Spring Boot → Supabase' },
     flow: [
       'Spring Boot + MySQL로 개발',
@@ -116,8 +120,12 @@ export const projects: Project[] = [
     ],
     screenshots: [
       { src: memoirHome, small: memoirHomeSm, caption: '섹션 트리, 메모 목록, 글과 그림을 함께 쓰는 편집기', width: 1280, height: 800 },
+      { src: memoirSync, caption: '여러 기기 실시간 동기화: 휴대폰에서 체크하면 PC에도 새로 고침 없이 바로 반영(웹소켓)', width: 1280, height: 800 },
+      { src: memoirShare, caption: '읽기 전용 공유 링크: 로그인 없이 읽고, 주인이 고치면 링크 화면도 바로 바뀜', width: 1280, height: 800 },
       { src: memoirSearch, caption: '입력하는 동안 검색 결과 미리보기: 섹션 경로와 작성일 표시', width: 1280, height: 800 },
       { src: memoirTodo, caption: '가입 없이 쓰는 체험 모드(/demo): 할 일 목록과 동작 알림', width: 1280, height: 800 },
+      { src: memoirAdmin, caption: '관리자 화면(/admin, 인증 앱 2단계 인증): 운영 숫자가 실시간으로 바뀜. 예시 데이터로 찍은 화면', width: 1280, height: 800 },
+      { src: memoirAdminInquiry, caption: '받은 문의와 답장 대화: 회원은 실시간 대화로, 비회원은 메일 속 링크로 이어 씀. 예시 데이터', width: 1280, height: 800 },
     ],
     problem:
       '조건은 완전 무료 배포였습니다. Spring Boot 버전은 JVM과 MySQL이 늘 켜져 있어야 해서 사실상 Oracle Cloud Always Free만 가능했고, Docker 배포 묶음과 로컬 리허설까지 마쳤습니다. 그런데 Oracle 한국 리전에서 무료 VM을 받을 수 없었고, 일본 리전은 한 번 고른 홈 리전을 나중에 바꿀 수 없어 한국 리전이 열려도 옮길 수 없었습니다.',
@@ -133,8 +141,12 @@ export const projects: Project[] = [
       'Windows PC 앱(Tauri): 배포한 사이트를 띄우는 창이라 사이트만 배포하면 앱도 바로 최신이고, 설치 파일은 GitHub Actions가 태그마다 빌드',
       '가입 없이 써 보는 체험 모드(/demo): 같은 저장소 코드를 메모리 모드로 열어 모든 기능을 쓰면서 서버 호출은 0건(테스트로 확인)',
       '자동 저장, 휴지통(30일), 맨 위에 고정, 할 일 목록, 내보내기(섹션 폴더별 Markdown + 그림을 zip으로, 압축 형식 직접 구현), 모든 동작의 알림과 되돌리기',
-      '소개 화면의 사용 영상은 헤드리스 Chrome(CDP)으로 실제 앱을 조작해 자동으로 녹화하는 스크립트로 만들어, 기능이 바뀌면 다시 찍기만 하면 됨',
-      'Vitest 단위 테스트 27개와 로컬 Supabase에 대고 도는 통합 테스트 15개(RLS, DB 함수, Edge Function)를 푸시마다 자동 실행',
+      '웹소켓(Supabase Realtime) 실시간 기능 5가지: 여러 기기 동기화, 공유 링크, 관리자 화면 숫자와 받은 문의, 회원 문의 대화, 비회원 문의 화면. DB 트리거가 내용 없는 "바뀌었어요" 신호만 보내고 화면은 권한 검사를 거쳐 다시 읽어, 채널로는 메모나 문의 내용이 한 글자도 오가지 않음',
+      '읽기 전용 공유 링크: 열쇠는 서버가 만든 32바이트 난수이고 주소의 # 뒤에 있어 서버 기록에 남지 않음. 링크를 끄면 바로 막히고, 받은 화면은 편집기와 같은 규칙으로 그려 허용하지 않은 태그가 들어가지 않음',
+      '관리자 화면: 인증 앱 2단계 인증(TOTP)을 마친 로그인에서만 열리고(DB 함수와 실시간 채널 모두), 운영 숫자와 회원 목록은 보되 메모 내용은 어느 함수도 돌려주지 않음. 실제 운영 중인 화면이라 면접에서 휴대폰으로 바로 보여 드릴 수 있음',
+      '문의하기: 회원·비회원 문의, 문의 번호와 상태, 관리자 답장과 메일 알림, 비회원은 메일 속 링크로 대화를 이어 씀. 캡차와 한 시간 횟수 제한으로 남용을 막음',
+      '소개 화면의 사용 영상(118초, 12장면)은 헤드리스 Chrome(CDP)으로 실제 앱을 조작해 자동으로 녹화하는 스크립트로 만들어, 실시간 장면은 PC 창과 휴대폰 창을 나란히 띄워 녹화하고, 기능이 바뀌면 다시 찍기만 하면 됨',
+      'Vitest 단위 테스트 28개와 로컬 Supabase에 대고 도는 통합 테스트 31개(RLS, DB 함수, Edge Function, 2단계 인증, 실시간 채널 권한, 메일)를 푸시마다 자동 실행',
     ],
     why:
       '일본 리전은 "한 번 고르면 영영 못 바꾸는" 선택이라 부담이 컸습니다. Supabase는 Spring이 하던 일(로그인, 세션, 메일, 캡차, 파일 저장)을 대부분 기본 기능으로 줘서 보안 패치·인증서·백업 같은 서버 운영이 사라지고, 권한 검사가 DB에 있어 기능을 늘려도 주인 확인을 빼먹을 일이 줄어듭니다.',
@@ -144,14 +156,18 @@ export const projects: Project[] = [
       { q: '검색 성능은 어떻게 확인했나요?', a: 'Spring 버전에서 50만 건으로 MySQL LIKE와 FULLTEXT ngram을 비교했습니다. FULLTEXT는 드문 단어에서 15배 빨랐지만 흔한 단어나 섹션·기간 조건에서는 6~66배 느려서, 건수를 1,000건까지만 세고 방식을 자동으로 고르게 해 가장 느린 검색을 1,337ms에서 27ms로 줄였습니다. Supabase로 옮긴 뒤에는 개인 메모 규모에 맞게 ILIKE를 쓰고, 느려지면 pg_trgm 인덱스를 붙일 계획입니다.' },
       { q: '오프라인에서 고친 메모가 다른 기기에서 고친 내용과 겹치면 어떻게 되나요?', a: '저장할 때 편집을 시작한 시점의 서버 수정 시각을 함께 보내고, 그 뒤에 서버 메모가 바뀌었으면 덮어쓰지 않고 내 내용을 "(충돌 사본)"으로 따로 저장해 둘 다 남깁니다. 다른 기기에서 지운 메모는 새 메모로 살리고, 지워진 섹션의 메모는 미분류에 넣습니다. 서버 함수의 규칙과 오류 문구를 화면 쪽(offline.ts)이 그대로 따라 해서 오프라인에서도 같은 오류가 나고, 이 규칙은 단위 테스트로 검증합니다.' },
       { q: '체험 모드는 어떻게 서버 없이 돌아가나요?', a: '화면은 처음부터 이 기기의 저장소(store.ts)만 읽고 쓰고, 서버와는 뒤에서 맞추는 구조(오프라인 편집)였습니다. 체험이면 예시 데이터로 저장소를 열고 서버로 보내는 단계만 끄기 때문에, 화면 코드는 고치지 않고 실제 기능을 그대로 씁니다. 테스트가 모든 쓰기 기능을 실행한 뒤 서버 함수가 한 번도 불리지 않았는지 확인합니다.' },
+      { q: '실시간 기능은 어떻게 만들었나요?', a: 'Supabase Realtime(웹소켓)을 썼습니다. 메모가 바뀌면 DB 트리거가 그 회원의 비공개 채널로 내용 없는 신호만 보내고, 화면은 신호를 받으면 평소처럼 권한 검사를 거쳐 바뀐 것만 다시 읽습니다. 그래서 채널 권한을 잘못 열어도 새는 내용이 없습니다. 트리거는 문장 단위라 메모 100개를 한 번에 옮겨도 신호는 한 번이고, 오래 숨겨 둔 탭에서 웹소켓이 조용히 끊길 수 있어 다시 이어지거나 탭으로 돌아올 때도 다시 읽습니다. 쓰고 있는 메모는 덮어쓰지 않고, 저장할 때 기존 충돌 처리로 넘깁니다.' },
+      { q: '관리자 화면은 어떻게 지키나요?', a: '관리자 명단 표는 API로 읽거나 고칠 수 없고, 관리자 함수는 첫 줄에서 관리자인지, 그리고 인증 앱 2단계 로그인(aal2)까지 마쳤는지 확인합니다. 실시간 채널도 같은 조건의 정책을 걸었습니다. 패스워드가 새도 인증 앱 코드 없이는 열리지 않고, 메모 내용은 어느 관리자 함수도 돌려주지 않습니다. 2단계 전후, 틀린 코드, 일반 회원이 채널에 못 들어오는지를 DB 테스트로 확인합니다.' },
+      { q: 'AI 기능은 넣지 않았나요?', a: '브라우저 안에서 도는 다국어 임베딩 모델과 pgvector로 "뜻이 비슷한 메모 찾기"를 만들어 30문장 시험에서 3위 안 정답률 73%까지 확인했습니다. 하지만 기기마다 약 120MB 모델을 받아야 하고 CSP에 wasm-unsafe-eval을 열어야 했는데, 실제로 써 보니 결과가 기대만큼 쓸모 있지 않아 기능과 표, 확장을 모두 지우고 보안 정책을 되돌렸습니다. 넣는 것보다 빼는 판단이 맞다고 봤습니다.' },
       { q: '그림 한도 50MB는 어떻게 정했나요?', a: '무료 저장소는 모든 사용자가 함께 쓰는 1GB입니다. 캡처 한 장을 넉넉히 500KB로 잡으면 약 2,000장이라, 한 사람 한도를 약 100장인 50MB로 정하고 계정 창에서 얼마나 썼는지 보여줍니다. 올리기는 Edge Function만 할 수 있어 한도를 서버에서 확인합니다.' },
     ],
-    stack: ['React', 'TypeScript', 'Vite', 'TipTap', 'IndexedDB', 'Service Worker', 'Supabase', 'PostgreSQL (RLS·PL/pgSQL)', 'Edge Functions (Deno)', 'Vercel', 'Tauri', 'Cloudflare Turnstile', 'Vitest', 'GitHub Actions'],
+    stack: ['React', 'TypeScript', 'Vite', 'TipTap', 'IndexedDB', 'Service Worker', 'Supabase', 'PostgreSQL (RLS·PL/pgSQL)', 'Supabase Realtime (WebSocket)', 'Edge Functions (Deno)', 'Vercel', 'Tauri', 'Cloudflare Turnstile', 'Vitest', 'GitHub Actions'],
     links: [
       { label: 'Live', url: 'https://memoir-note.vercel.app' },
       { label: '가입 없이 체험', url: 'https://memoir-note.vercel.app/demo' },
       { label: 'GitHub', url: 'https://github.com/iokl1004/memoir' },
       { label: '이전 기록', url: 'https://github.com/iokl1004/memoir/blob/main/docs/migration-to-supabase.md' },
+      { label: '릴리즈 노트', url: 'https://github.com/iokl1004/memoir/blob/main/docs/release-notes.md' },
     ],
     isPrivate: false,
   },
