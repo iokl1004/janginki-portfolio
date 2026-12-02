@@ -100,6 +100,21 @@ export default function CaseStudy() {
               ))}
             </ul>
           </div>
+          {project.ai && (
+            <div className="case__row">
+              <h2>AI와 일한 방식</h2>
+              <div className="faq">
+                {([['제가 맡은 것', project.ai.mine], ['Claude Code에 맡긴 것', project.ai.ai], ['검토하며 바로잡은 것', project.ai.caught ?? []]] as const).filter(([, items]) => items.length > 0).map(([t, items]) => (
+                  <div className="faq__item" key={t}>
+                    <h3>{t}</h3>
+                    <ul className="case__ai-list">
+                      {items.map((x) => <li key={x}>{x}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           {answered.length > 0 && (
             <div className="case__row">
               <h2>자주 받는 질문</h2>

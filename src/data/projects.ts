@@ -43,6 +43,7 @@ export type Project = {
   why?: string
   qna?: { q: string; a: string }[]
   note?: string // 주의사항 (예: 배포본 제한)
+  ai?: { mine: string[]; ai: string[]; caught?: string[] } // AI와 일한 방식: 제가 맡은 것 / Claude Code에 맡긴 것 / 검토하며 바로잡은 것
   stack: string[]
   links?: { label: string; url: string }[]
   isPrivate: boolean
@@ -55,7 +56,7 @@ export const projects: Project[] = [
   {
     id: 'book-nearby',
     kind: 'personal',
-    featured: 1,
+    featured: 2,
     title: '책있나 (BookNearby)',
     period: '2026.11',
     role: '1인 개발 / 기획·디자인·프론트엔드·서버 함수·배포',
@@ -94,6 +95,17 @@ export const projects: Project[] = [
       { q: '캐시 때문에 오래된 대출 정보를 보여줄 수 있지 않나요?', a: '그래서 대출 여부만 저장 시간을 1시간으로 짧게 두고, 정보나루가 실패해도 지난 대출 정보는 대신 쓰지 않습니다. 화면에는 "대출 정보는 12분 전에 확인했어요"처럼 실제로 확인한 시각을 보여줍니다.' },
       { q: '테스트는 어떻게 구성했나요?', a: '휴관일 해석, 공휴일 판단, 캐시, 검색 결과 정리 같은 로직은 Vitest 단위 테스트로, 검색 → 상세 → 필터 → 찜 같은 사용자 흐름은 Playwright로 검증합니다. 화면 클릭 테스트는 API를 가짜 응답으로 바꿔 호출 한도를 쓰지 않고, GitHub Actions에서 푸시마다 자동으로 돌아갑니다.' },
     ],
+    ai: {
+      mine: [
+        '기획과 범위: 소장 도서관, 대출 가능 여부, 오늘 운영 여부를 한 화면에 모으기로 정함',
+        '판단: 배포 후 정보나루 검색이 막혔을 때 검색만 카카오로 바꾸고 소장·대출 조회는 유지하기로 결정',
+        '검토: Claude Code가 만든 코드와 화면을 직접 읽고 써 보며 고칠 점을 다시 요청, 커밋 전 변경 내용 확인',
+      ],
+      ai: [
+        '구현: React 화면, Vercel 서버 함수, 3단계 캐시, 휴관일 해석',
+        '테스트: Vitest 단위 테스트와 Playwright 화면 클릭 테스트 작성',
+      ],
+    },
     stack: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Vercel Functions', 'Upstash Redis', '카카오맵 API', '도서관 정보나루 API', 'Vitest', 'Playwright', 'GitHub Actions'],
     links: [
       { label: 'Live', url: 'https://book-nearby.vercel.app' },
@@ -104,7 +116,7 @@ export const projects: Project[] = [
   {
     id: 'memoir',
     kind: 'personal',
-    featured: 2,
+    featured: 1,
     title: 'memoir (섹션별 메모 웹앱)',
     period: '2026.11 ~ 2026.12',
     role: '1인 개발 / 기획·디자인·프론트엔드·DB 설계·배포',
@@ -161,6 +173,23 @@ export const projects: Project[] = [
       { q: 'AI 기능은 넣지 않았나요?', a: '브라우저 안에서 도는 다국어 임베딩 모델과 pgvector로 "뜻이 비슷한 메모 찾기"를 만들어 30문장 시험에서 3위 안 정답률 73%까지 확인했습니다. 하지만 기기마다 약 120MB 모델을 받아야 하고 CSP에 wasm-unsafe-eval을 열어야 했는데, 실제로 써 보니 결과가 기대만큼 쓸모 있지 않아 기능과 표, 확장을 모두 지우고 보안 정책을 되돌렸습니다. 넣는 것보다 빼는 판단이 맞다고 봤습니다.' },
       { q: '그림 한도 50MB는 어떻게 정했나요?', a: '무료 저장소는 모든 사용자가 함께 쓰는 1GB입니다. 캡처 한 장을 넉넉히 500KB로 잡으면 약 2,000장이라, 한 사람 한도를 약 100장인 50MB로 정하고 계정 창에서 얼마나 썼는지 보여줍니다. 올리기는 Edge Function만 할 수 있어 한도를 서버에서 확인합니다.' },
     ],
+    ai: {
+      mine: [
+        '기획과 범위: 섹션 트리, 키워드·기간 검색, "완전 무료 배포"라는 조건을 정함',
+        '판단: 배포 방법 4가지 비교를 받아 Supabase + Vercel을 고르고, 검색 측정 결과를 보고 기본 방식을 정함',
+        '검토: Claude Code가 만든 코드와 화면을 직접 읽고 매일 써 보며 고칠 점을 다시 요청, 커밋 전 변경 내용 확인',
+        '안전장치: 단위·통합 테스트와 CI를 두고, AI가 바꾼 코드가 기존 기능을 깨지 않는지 푸시마다 확인',
+      ],
+      ai: [
+        '구현: 화면, DB 마이그레이션(RLS·트리거·함수), Edge Function',
+        '테스트와 도구: 단위·통합 테스트 코드, 검색 성능 측정 스크립트, 사용 영상 자동 녹화 스크립트',
+        '자료: 배포 대안 조사와 장단점 정리, 이전 기록 문서 초안',
+      ],
+      caught: [
+        '섹션을 고르면 하위 섹션 메모까지 섞여 보이던 동작을, 그 섹션에 바로 쓴 메모만 보이도록 바꾸게 함',
+        '"뜻이 비슷한 메모 찾기"(AI 검색)를 직접 써 보고, 120MB 모델과 보안 정책 완화에 비해 쓸모가 적다고 판단해 통째로 빼게 함',
+      ],
+    },
     stack: ['React', 'TypeScript', 'Vite', 'TipTap', 'IndexedDB', 'Service Worker', 'Supabase', 'PostgreSQL (RLS·PL/pgSQL)', 'Supabase Realtime (WebSocket)', 'Edge Functions (Deno)', 'Vercel', 'Tauri', 'Cloudflare Turnstile', 'Vitest', 'GitHub Actions'],
     links: [
       { label: 'Live', url: 'https://memoir-note.vercel.app' },

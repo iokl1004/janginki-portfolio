@@ -37,6 +37,7 @@ main.case > section.case__head { padding-top: calc(var(--nav) + var(--s-7)); pad
 .case__row > h2 { font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; margin: 0; }
 .case__row > p, .case__row > .rows, .case__row > .faq { max-width: 68ch; margin: 0; line-height: 1.75; }
 .case__row .rows > li > p { color: var(--ink); }
+.case__ai-list { margin: 0; padding-left: 1.2em; list-style: disc; display: grid; gap: var(--s-2); line-height: 1.75; }
 .case__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 
 /* 다음 프로젝트: 한 줄 전체가 링크 */

@@ -143,7 +143,7 @@ export default function Home() {
           <div className="wrap">
             <div className="group">
               <div className="section-head">
-                <h2 id="work-h">직접 만든 서비스 <span className="muted">기획부터 배포까지 혼자 했습니다.</span></h2>
+                <h2 id="work-h">직접 만든 서비스 <span className="muted">기획과 결정은 제가, 구현은 AI와 함께 했습니다.</span></h2>
               </div>
               <div className="grid grid--top">
                 <div className="span-5 stack-4 lead-text">
