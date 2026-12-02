@@ -55,8 +55,8 @@ const stackGroups = [
   {
     name: 'AI 도구',
     icons: [['openai', 'ChatGPT'], ['gemini', 'Gemini'], ['claude', 'Claude Code']],
-    line: '오류 분석, 학습, 코드 검토에 AI를 쓰고, 결과는 직접 확인합니다.',
-    used: [['ChatGPT', '오류 원인 분석, SQL 검토'], ['Gemini', '새 기술 학습'], ['Claude Code', '코드 작성과 검토']],
+    line: '구현은 Claude Code에 맡기고, 설계 판단과 코드 검토는 직접 합니다.',
+    used: [['ChatGPT', '오류 원인 분석, SQL 검토'], ['Gemini', '새 기술 학습'], ['Claude Code', '개인 프로젝트 구현, 결과는 직접 검토']],
   },
 ]
 
@@ -113,7 +113,7 @@ export default function Home() {
               <div className="hero__text span-5">
                 <h1 id="hero-h">업무 시스템부터 서비스까지 만드는 개발자</h1>
                 <p className="hero__lead">
-                  RPA 업무 자동화 1년, Java/Spring과 SQL로 만든 인사·급여 ERP 2년 10개월을 거쳐, 지금은 직접 기획한 서비스를 React로 만들어 운영합니다.
+                  RPA 업무 자동화 1년, Java/Spring과 SQL로 만든 인사·급여 ERP 2년 10개월. ERP에만 머물지 않으려고, 실무에서 써 보지 못한 기술로 직접 기획한 서비스를 만들어 운영합니다.
                 </p>
                 <ul className="hero-contact">
                   <li>
@@ -144,6 +144,7 @@ export default function Home() {
             <div className="group">
               <div className="section-head">
                 <h2 id="work-h">직접 만든 서비스 <span className="muted">기획과 결정은 제가, 구현은 AI와 함께 했습니다.</span></h2>
+                <p>ERP에서 써 보지 못한 외부 API, 실시간 동기화, 오프라인 저장 같은 기술을 직접 경험하려고 시작한 개인 프로젝트입니다.</p>
               </div>
               <div className="grid grid--top">
                 <div className="span-5 stack-4 lead-text">
@@ -165,8 +166,9 @@ export default function Home() {
                 <WorkTile key={p.id} p={p} />
               ))}
             </div>
-            <div className="practice">
-              <h3 className="practice__head">강의와 독학으로 만든 실습 <span className="muted">{personalProjects.length}개</span></h3>
+            {/* 대표 프로젝트가 먼저 읽히도록 강의 실습은 접어 둠 */}
+            <details className="practice">
+              <summary className="practice__head">강의와 독학으로 만든 실습 <span className="muted">{personalProjects.length}개</span></summary>
               <ul className="rows practice__list">
                 {personalProjects.map((pp) => (
                   <li key={pp.title}>
@@ -179,7 +181,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           </div>
         </section>
 

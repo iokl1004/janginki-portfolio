@@ -58,3 +58,11 @@ main.case > section.case__head { padding-top: calc(var(--nav) + var(--s-7)); pad
   .case__next-link::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .case__next-link, .case__next-link::after { transition: none; } }
+/* 결과 더 보기 */
+.case__results { display: grid; gap: var(--s-4); max-width: 68ch; }
+.case__results .rows { margin: 0; line-height: 1.75; }
+.case__more > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; width: fit-content; }
+.case__more > summary::-webkit-details-marker { display: none; }
+.case__more[open] > summary { margin-bottom: var(--s-2); }
+.case__more .when-open, .case__more[open] .when-closed { display: none; }
+.case__more[open] .when-open { display: inline; }

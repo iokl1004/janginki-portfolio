@@ -109,6 +109,12 @@
 /* 강의·독학 실습: 두 열 목록, 행끼리 높이가 맞습니다 */
 .practice { display: grid; gap: var(--s-5); }
 .practice__head { font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; margin: 0; }
+/* 접힌 실습 목록: 제목 줄 전체가 여닫는 버튼 */
+summary.practice__head { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; cursor: pointer; list-style: none; width: fit-content; }
+summary.practice__head::-webkit-details-marker { display: none; }
+summary.practice__head::after { content: ""; width: 8px; height: 8px; margin-left: var(--s-2); border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.practice[open] > summary.practice__head::after { transform: translateY(2px) rotate(-135deg); }
+summary.practice__head:hover { color: var(--accent); }
 .practice__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); }
 .practice__list > li:first-child, .practice__list > li:nth-child(2) { padding-top: 0; }
 .practice__list > li > p { font-size: var(--t-small); }

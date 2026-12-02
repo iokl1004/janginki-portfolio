@@ -26,7 +26,12 @@ export default function CaseStudy() {
   const next = projects[(index + 1) % projects.length]
   const [mainShot, ...moreShots] = project.screenshots ?? []
   const answered = project.qna?.filter((i) => i.a.trim()) ?? []
+  // 결과가 많으면 핵심 5개만 먼저 보이고 나머지는 접어 둠 (데이터의 앞쪽이 핵심)
+  const topCount = project.result.length > 6 ? 5 : project.result.length
+  const topResults = project.result.slice(0, topCount)
+  const moreResults = project.result.slice(topCount)
   const story = [
+    ...(project.motive ? [{ label: '만든 계기', body: project.motive }] : []),
     { label: '문제', body: project.problem },
     { label: '접근', body: project.approach },
     ...(project.why ? [{ label: '이렇게 고른 이유', body: project.why }] : []),
@@ -94,11 +99,23 @@ export default function CaseStudy() {
           ))}
           <div className="case__row">
             <h2>결과</h2>
-            <ul className="rows">
-              {project.result.map((r) => (
-                <li key={r}><p>{r}</p></li>
-              ))}
-            </ul>
+            <div className="case__results">
+              <ul className="rows">
+                {topResults.map((r) => (
+                  <li key={r}><p>{r}</p></li>
+                ))}
+              </ul>
+              {moreResults.length > 0 && (
+                <details className="case__more">
+                  <summary className="link"><span className="when-closed">결과 {moreResults.length}개 더 보기</span><span className="when-open">접기</span></summary>
+                  <ul className="rows">
+                    {moreResults.map((r) => (
+                      <li key={r}><p>{r}</p></li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
           </div>
           {project.ai && (
             <div className="case__row">
