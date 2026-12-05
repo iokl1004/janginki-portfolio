@@ -132,6 +132,20 @@ export default function CaseStudy() {
               </div>
             </div>
           )}
+          {project.code && (
+            <div className="case__row">
+              <h2>핵심 코드</h2>
+              <div className="case__code">
+                <h3>{project.code.title}</h3>
+                <p className="muted">Claude Code가 작성하고 제가 설계를 정해 검토한 코드입니다.</p>
+                <pre tabIndex={0} aria-label={`${project.code.file} 코드`}><code>{project.code.snippet}</code></pre>
+                <ul className="case__ai-list">
+                  {project.code.points.map((x) => <li key={x}>{x}</li>)}
+                </ul>
+                <a className="link" href={project.code.url} target="_blank" rel="noreferrer">GitHub에서 전체 코드 보기 ({project.code.file.split('/').pop()})</a>
+              </div>
+            </div>
+          )}
           {answered.length > 0 && (
             <div className="case__row">
               <h2>자주 받는 질문</h2>

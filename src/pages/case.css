@@ -38,6 +38,12 @@ main.case > section.case__head { padding-top: calc(var(--nav) + var(--s-7)); pad
 .case__row > p, .case__row > .rows, .case__row > .faq { max-width: 68ch; margin: 0; line-height: 1.75; }
 .case__row .rows > li > p { color: var(--ink); }
 .case__ai-list { margin: 0; padding-left: 1.2em; list-style: disc; display: grid; gap: var(--s-2); line-height: 1.75; }
+/* 핵심 코드: 긴 줄은 블록 안에서만 옆으로 스크롤 */
+.case__code { display: grid; gap: var(--s-4); min-width: 0; max-width: 80ch; }
+.case__code h3 { font: 500 var(--t-body, 17px)/1.5 var(--font-text); margin: 0; }
+.case__code > p { margin: 0; font-size: var(--t-small); }
+.case__code pre { margin: 0; padding: var(--s-5); overflow-x: auto; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); font: 13px/1.65 var(--font-mono); tab-size: 2; }
+.case__code .link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }
 .case__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 
 /* 다음 프로젝트: 한 줄 전체가 링크 */

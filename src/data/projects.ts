@@ -45,6 +45,7 @@ export type Project = {
   note?: string // 주의사항 (예: 배포본 제한)
   motive?: string // 만든 계기
   ai?: { mine: string[]; ai: string[]; caught?: string[] } // AI와 일한 방식: 제가 맡은 것 / Claude Code에 맡긴 것 / 검토하며 바로잡은 것
+  code?: { title: string; file: string; url: string; snippet: string; points: string[] } // 핵심 코드: 설계를 정하고 검토한 코드 한 조각과 그 이유
   stack: string[]
   links?: { label: string; url: string }[]
   isPrivate: boolean
@@ -107,6 +108,37 @@ export const projects: Project[] = [
       ai: [
         '구현: React 화면, Vercel 서버 함수, 3단계 캐시, 휴관일 해석',
         '테스트: Vitest 단위 테스트와 Playwright 화면 클릭 테스트 작성',
+      ],
+    },
+    code: {
+      title: '휴관일 원문으로 "오늘 문을 닫는지" 판단하기',
+      file: 'api/_lib/close-day.ts',
+      url: 'https://github.com/iokl1004/book-nearby/blob/main/api/_lib/close-day.ts',
+      snippet: `// 휴관일 원문이 오늘 공휴일(이름)에 문을 닫는다고 하는지
+export function closedForHoliday(closeDay: string, name: string, day: number): boolean {
+  const t = closeDay.replace(/\\s/g, '')
+  if (/공휴일|국경일|법정휴일/.test(t)) {
+    // "일요일을 제외한 법정공휴일": 일요일 공휴일은 평소 일요일처럼 연다
+    const exceptSunday = /일(요일)?을?제외/.test(t) && !/겹치|공휴일인경우휴관/.test(t)
+    return !(day === 0 && exceptSunday)
+  }
+  if (name.includes('설날')) return /설|구정|명절/.test(t)
+  if (name.includes('추석')) return /추석|명절/.test(t)
+  return false
+}
+
+// "셋째 주 월"처럼 해석한 규칙을 날짜와 맞춰 본다
+export function isClosedOn(rules: Rule[], date: DayParts) {
+  const week = Math.ceil(date.dateOfMonth / 7)
+  const isLast = date.dateOfMonth + 7 > date.daysInMonth
+  return rules.some((r) => r.day === date.day &&
+    (r.nth.length === 0 || r.nth.includes(week) || (isLast && r.nth.includes(-1))))
+}`,
+      points: [
+        '휴관일 표기는 도서관마다 형식이 달라("셋째 주 월", "일요일을 제외한 법정공휴일"), 원문을 요일·주차 규칙으로 바꾸는 단계와 날짜에 맞춰 보는 단계를 나눴습니다.',
+        '"마지막 주"는 7일 뒤가 다음 달이면 마지막 주로 봅니다. 그래서 다섯째 주가 있는 달도 맞게 판단합니다.',
+        '화면의 "오늘 운영 상태"와 서버의 "오늘 여는 곳만" 필터가 이 함수를 함께 써서 두 결과가 어긋나지 않습니다.',
+        '실제 도서관 표기를 모아 단위 테스트로 확인합니다.',
       ],
     },
     stack: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Vercel Functions', 'Upstash Redis', '카카오맵 API', '도서관 정보나루 API', 'Vitest', 'Playwright', 'GitHub Actions'],
@@ -194,6 +226,40 @@ export const projects: Project[] = [
       caught: [
         '섹션을 고르면 하위 섹션 메모까지 섞여 보이던 동작을, 그 섹션에 바로 쓴 메모만 보이도록 바꾸게 함',
         '"뜻이 비슷한 메모 찾기"(AI 검색)를 직접 써 보고, 120MB 모델과 보안 정책 완화에 비해 쓸모가 적다고 판단해 통째로 빼게 함',
+      ],
+    },
+    code: {
+      title: '실시간 동기화: 내용 없는 "바뀌었어요" 신호만 보내기',
+      file: 'supabase/migrations/20261201000014_memo_sync_signal.sql',
+      url: 'https://github.com/iokl1004/memoir/blob/main/supabase/migrations/20261201000014_memo_sync_signal.sql',
+      snippet: `-- 내 채널(sync:<내 번호>)만 구독할 수 있다
+create policy "내 동기화 신호만 받아요" on realtime.messages
+  for select to authenticated
+  using (realtime.topic() = 'sync:' || (select auth.uid())::text);
+
+create function public.signal_owner_sync()
+returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  owner uuid;
+begin
+  for owner in select distinct user_id from changed loop
+    begin
+      perform realtime.send('{}'::jsonb, 'changed', 'sync:' || owner::text, true);
+    exception when others then null;
+    end;
+  end loop;
+  return null;
+end $$;
+
+create trigger sync_update after update on public.memos
+  referencing new table as changed
+  for each statement execute function public.signal_owner_sync();`,
+      points: [
+        '신호에는 메모 내용이 없습니다(빈 JSON). 받은 화면은 평소처럼 RLS 검사를 거쳐 다시 읽기 때문에, 채널 권한을 잘못 열어도 내용이 새지 않습니다.',
+        '줄 단위가 아니라 문장 단위(for each statement) 트리거라, 메모 100개를 한 번에 옮겨도 회원마다 신호는 한 번입니다.',
+        '신호 전송이 실패해도 예외를 삼켜 메모 저장은 막지 않습니다. 동기화보다 저장이 먼저입니다.',
+        '구독 정책과 신호 전송은 통합 테스트로 확인합니다.',
       ],
     },
     stack: ['React', 'TypeScript', 'Vite', 'TipTap', 'IndexedDB', 'Service Worker', 'Supabase', 'PostgreSQL (RLS·PL/pgSQL)', 'Supabase Realtime (WebSocket)', 'Edge Functions (Deno)', 'Vercel', 'Tauri', 'Cloudflare Turnstile', 'Vitest', 'GitHub Actions'],
