@@ -75,8 +75,8 @@ export const projects: Project[] = [
       '지도에 표시 (카카오맵)',
     ],
     screenshots: [
-      { src: bookDetail, small: bookDetailSm, caption: '소장 도서관 목록과 지도: 동네 검색, 오늘 여는 곳만, 대출 정보 확인 시각, 지도 정보 카드', width: 1280, height: 800 },
-      { src: bookSearch, small: bookSearchSm, caption: '검색 결과: 제목·저자 동시 검색, 20권씩 더 보기', width: 1280, height: 800 },
+      { src: bookDetail, small: bookDetailSm, caption: '소장 도서관 목록과 지도: 동네·역 이름으로 위치 고르기, 다른 판본 함께 찾기, 대출 정보 확인 시각, 지도 정보 카드', width: 1280, height: 800 },
+      { src: bookSearch, small: bookSearchSm, caption: '검색 결과: 제목·저자 동시 검색, 같은 책의 판본은 한 카드로 묶기', width: 1280, height: 800 },
       { src: bookHome, caption: '첫 화면: 요즘 많이 빌리는 책, 찜한 책', width: 1280, height: 800 },
     ],
     problem:
