@@ -46,7 +46,7 @@ export default function HeroSlides({ items }: { items: Project[] }) {
       })}
       <div className="ly-float">
         <div className="ly-float__row"><span className="ly-live">{p.title.split(' (')[0]}</span><span>{p.period}</span></div>
-        <div className="ly-float__title">{p.headline ? <><span className="hero-slides__fact">{p.headline.label}</span> {p.headline.value}</> : p.stack.slice(0, 3).join(' · ')}</div>
+        <div className="ly-float__title">{p.tech?.core}</div>
         <div className="hero-slides__ctrl">
           {items.map((it, i) => (
             <button key={it.id} type="button" className="hero-slides__dot" aria-label={`${it.title.split(' (')[0]} 보기`} aria-current={i === index ? 'true' : undefined} onClick={() => setIndex(i)} />

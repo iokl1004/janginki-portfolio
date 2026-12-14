@@ -5,6 +5,7 @@ export type PersonalProject = {
   description: string
   live?: string
   repo?: string
+  detail?: string // 상세 페이지가 있으면 projects.ts의 id
 }
 
 // 최신순. 접속이 안 되는 링크는 live 줄을 지우면 버튼이 사라집니다.
@@ -15,6 +16,15 @@ export const personalProjects: PersonalProject[] = [
     tag: '유튜브 강의 실습',
     description: '별코딩 React Hooks 시리즈를 따라 개발 공부한 내용',
     repo: 'https://github.com/iokl1004/star_coding-react_hook_master',
+  },
+  {
+    title: '영화 정보 웹 서비스 (React & Node.js)',
+    period: '2024.10 ~ 2024.11',
+    tag: '인프런 강의 실습 후 직접 확장',
+    description: '강의에 없던 회원 탈퇴, 중복 이메일 등의 예외 처리를 직접 추가',
+    live: 'https://iokl1004.github.io/John_Ahn_POP_Movie_React/',
+    repo: 'https://github.com/iokl1004/John_Ahn_POP_Movie_React',
+    detail: 'movie-web-service',
   },
   {
     title: '유튜브 사이트 만들기 (React & Node.js)',
