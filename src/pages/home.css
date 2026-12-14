@@ -176,3 +176,13 @@ summary.practice__head:hover { color: var(--accent); }
 .work .solved { padding: var(--s-5); border-radius: var(--r-md); background: var(--surface); }
 .work .did { max-width: 76ch; }
 @media (max-width: 767px) { .job { grid-template-columns: minmax(0, 1fr); } .job__head { position: static; } .work .solved { padding: var(--s-4); } }
+
+/* 휴대폰: 이메일이 잘리지 않게 이름표를 빼고, 누르는 곳은 44px */
+@media (max-width: 639px) {
+  .hero-contact li { grid-template-columns: minmax(0, 1fr) auto; }
+  .hero-contact__label { display: none; }
+  .hero-slides__dot, .hero-slides__pause { width: 44px; height: 44px; }
+  .hero-slides__ctrl { gap: 0; margin: 0 0 calc(-1 * var(--s-2)) calc(-1 * var(--s-3)); }
+  .work h4 .row-link { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 359px) { .hero-contact__value { font-size: var(--t-small); } }
