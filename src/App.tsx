@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import Home from './pages/Home'
 import CaseStudy from './pages/CaseStudy'
 import SiteHeader from './components/SiteHeader'
@@ -41,6 +41,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects/:id" element={<CaseStudy />} />
+        {/* 주소에 #work처럼 섹션 이름만 붙여 열어도 빈 화면 대신 홈 */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
   )

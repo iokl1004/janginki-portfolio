@@ -94,7 +94,7 @@ export default function Home() {
               <div className="hero__text span-5">
                 <h1 id="hero-h">ERP / 웹 개발자 장인기</h1>
                 <p className="hero__lead">
-                  급여 계산 / 근태 마감 / 인사평가 ERP부터 실시간 동기화 / 외부 API 연동 웹 서비스까지, 복잡한 업무 규칙을 데이터와 화면으로 구현하는 개발자입니다. 인사/급여 ERP 2년 10개월, RPA 1년의 실무 경험이 있습니다.
+                  Java / Spring / SQL로 급여 계산, 근태 마감, 인사평가 ERP를 개발했고, React / PostgreSQL로 실시간 동기화와 외부 API 연동 웹 서비스를 만들어 운영하는 개발자입니다. 인사/급여 ERP 2년 10개월, RPA 1년의 실무 경험이 있습니다.
                 </p>
                 <ul className="hero-contact">
                   <li>
@@ -108,7 +108,7 @@ export default function Home() {
                     <CopyButton value={profile.github} label="GitHub 주소" />
                   </li>
                 </ul>
-                <a className="link hero-more" href="#career">경력 보기</a>
+                <a className="link hero-more" href="#work">프로젝트 보기</a>
                 <dl className="hero__facts">
                   <div><dt>실무 경력</dt><dd>3년 10개월</dd></div>
                   <div><dt>실무 프로젝트</dt><dd>{company.length}건</dd></div>
@@ -161,15 +161,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="career" aria-labelledby="career-h">
-          <div className="wrap">
-            <div className="section-head">
-              <h2 id="career-h">경력 <span className="muted">3년 10개월</span></h2>
-            </div>
-            <JobList />
-          </div>
-        </section>
-
         <section className="section" id="work" aria-labelledby="work-h">
           <div className="wrap">
             <div className="section-head">
@@ -195,6 +186,15 @@ export default function Home() {
                 ))}
               </ul>
             </details>
+          </div>
+        </section>
+
+        <section className="section" id="career" aria-labelledby="career-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="career-h">경력 <span className="muted">3년 10개월</span></h2>
+            </div>
+            <JobList />
           </div>
         </section>
 

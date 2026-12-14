@@ -124,18 +124,21 @@ summary.practice__head:hover { color: var(--accent); }
 /* 휴대폰: 아이콘이 다섯 개면 두 줄이 되므로 패널 높이를 내용에 맞춤 */
 @media (max-width: 639px) { .icon-panel { height: auto; min-height: 112px; } }
 
-/* 개인 프로젝트: 왼쪽에 기술, 오른쪽에 구조도, 아래에 해결한 문제 */
+/* 개인 프로젝트: 만든 기능 | 실제 화면, 기술 스택 한 줄, 해결한 문제 | 구조도 */
 .specs { display: grid; gap: var(--s-8); }
 .spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--line-strong, var(--line)); }
 .spec__main { display: grid; gap: var(--s-4); align-content: start; }
 .spec__main h3 { margin: 0; }
-.spec__stack { margin: 0; display: grid; }
-.spec__stack > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-3) 0; border-top: 1px solid var(--line); line-height: 1.6; }
+.spec__shot { align-self: start; display: block; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); }
+.spec__shot img { display: block; width: 100%; height: auto; transition: transform .4s ease; }
+.spec__shot:hover img { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) { .spec__shot img { transition: none; } .spec__shot:hover img { transform: none; } }
+.spec__stack { grid-column: 1 / -1; margin: 0; padding: var(--s-5) 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); border-block: 1px solid var(--line); line-height: 1.6; }
 .spec__stack dt { color: var(--muted); font-size: var(--t-small); line-height: inherit; }
 .spec__stack dd { margin: 0; font-weight: 500; }
 .spec__links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
 .spec__links .link { display: inline-flex; align-items: center; min-height: 44px; }
-.arch { list-style: none; margin: 0; padding: var(--s-5); display: grid; align-content: start; border-radius: var(--r-lg); background: var(--surface); }
+.arch { align-self: start; list-style: none; margin: 0; padding: var(--s-5); display: grid; align-content: start; border-radius: var(--r-lg); background: var(--surface); }
 .arch__node { display: grid; gap: var(--s-2); padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); }
 .arch__name { margin: 0; font-weight: 500; }
 .arch__parts { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
@@ -144,13 +147,10 @@ summary.practice__head:hover { color: var(--accent); }
 .arch__to { position: relative; margin: 0; padding: var(--s-2) 0 var(--s-2) calc(var(--s-4) + 20px); font-size: var(--t-small); color: var(--action); }
 .arch__to::before { content: ""; position: absolute; left: calc(var(--s-4) + 4px); top: 0; bottom: 1px; width: 1.5px; background: currentColor; }
 .arch__to::after { content: ""; position: absolute; left: calc(var(--s-4) + 1px); bottom: 2px; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
-.spec__points { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); }
+.spec__points { list-style: none; margin: 0; padding: 0; display: grid; align-content: space-between; gap: var(--s-5); }
 .spec__points h4 { margin: 0 0 var(--s-2); font: 500 var(--t-body, 17px)/1.5 var(--font-text); letter-spacing: 0; word-break: keep-all; }
-.spec__did { grid-column: 1 / -1; }
-.spec__did h4 { margin: 0 0 var(--s-3); font: 500 var(--t-body, 17px)/1.5 var(--font-text); letter-spacing: 0; }
-.spec__did .did { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-7); }
-@media (max-width: 1023px) { .spec__points { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 767px) { .spec { grid-template-columns: minmax(0, 1fr); } .arch { padding: var(--s-4); } }
+@media (max-width: 1023px) { .spec { grid-template-columns: minmax(0, 1fr); } .spec__stack { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } .spec__stack > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-3); } }
+@media (max-width: 767px) { .arch { padding: var(--s-4); } }
 
 /* 문제와 해결, 구현 목록: 경력과 개인 프로젝트가 함께 씁니다 */
 .solved { margin: 0; display: grid; gap: var(--s-2); line-height: 1.7; }
@@ -175,5 +175,4 @@ summary.practice__head:hover { color: var(--accent); }
 .work__stack { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .work .solved { padding: var(--s-5); border-radius: var(--r-md); background: var(--surface); }
 .work .did { max-width: 76ch; }
-@media (max-width: 1023px) { .spec__did .did { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 767px) { .job { grid-template-columns: minmax(0, 1fr); } .job__head { position: static; } .work .solved { padding: var(--s-4); } }

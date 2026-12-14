@@ -26,11 +26,13 @@ export type Screenshot = {
 }
 
 export type Tech = {
+  intro: string // 무엇을 만들었는지 한 문장
+  shot: { src: string; alt: string } // 홈에 보이는 실제 화면 (1280x800)
   core: string // 소개 슬라이드에 보이는 핵심 기술
   stack: [string, string][] // [영역, 기술]
   arch: { name: string; role: string; parts: string[]; to?: string }[] // 위에서 아래로 흐르는 계층. to: 다음 계층과 잇는 방법
   points: { title: string; problem: string; solution: string }[]
-  did: [string, string][] // 주요 구현: [머리말, 내용]
+  did: [string, string][] // 어떤 기술로 어떤 기능을 만들었는지: [기능, 기술과 방법]
 }
 
 export type Project = {
@@ -89,6 +91,8 @@ export const projects: Project[] = [
       { src: bookHome, caption: '첫 화면: 요즘 많이 빌리는 책, 찜한 책', width: 1280, height: 800 },
     ],
     tech: {
+      intro: '찾는 책을 지금 빌릴 수 있는 근처 도서관을 지도로 보여 주는 웹 서비스입니다.',
+      shot: { src: bookDetail, alt: '근처 도서관의 대출 가능 여부와 운영시간을 목록과 지도로 보여 주는 책있나' },
       core: 'React / Vercel Functions / Redis / 공공 API',
       stack: [
         ['화면', 'React 19, TypeScript, TanStack Query, 카카오맵 SDK'],
@@ -103,17 +107,15 @@ export const projects: Project[] = [
         { name: '외부 API', role: '원본 데이터', parts: ['도서관 정보나루', '카카오 책 검색', '카카오 로컬'] },
       ],
       points: [
-        { title: '화면 1번에 API 호출 5건을 3건으로', problem: '도서관 정보나루는 하루 호출 한도가 있는데, 상세 화면 하나에 여러 번 호출해야 했습니다.', solution: '메모리, Redis, CDN 3단계 캐시를 두고 동시에 들어온 같은 요청은 한 번만 부릅니다. 대출 여부는 가까운 3곳부터 확인합니다.' },
-        { title: '배포 서버에서만 실패하던 검색', problem: '기능별로 호출해 비교하니 도서 검색만 등록된 IP에서 허용됐고, 배포 서버는 IP가 고정되지 않았습니다.', solution: '검색만 카카오 책 검색으로 바꾸고, 소장 도서관과 대출 여부는 ISBN으로 정보나루에 이었습니다.' },
-        { title: '형식이 없는 휴관일 3,370곳 해석', problem: '"셋째 주 월", "일요일을 제외한 법정공휴일"처럼 도서관마다 표기가 달랐습니다.', solution: '원문을 요일과 주차 규칙으로 바꾸는 해석기를 두고, 실제 표기를 그대로 테스트로 만들었습니다.' },
+        { title: '화면 1번에 API 호출 5건을 3건으로', problem: '도서관 정보나루는 하루 호출 한도가 있는데, 상세 화면 하나에 5번씩 호출했습니다.', solution: '메모리, Redis, CDN 3단계로 캐시하고, 대출 여부는 가까운 3곳부터 확인하게 했습니다.' },
+        { title: '배포 서버에서만 실패하던 검색', problem: '도서 검색 API만 등록된 IP에서 허용됐는데, 배포 서버는 IP가 고정되지 않았습니다.', solution: '검색만 카카오 API로 바꾸고, 소장 도서관과 대출 여부는 ISBN으로 정보나루에 이었습니다.' },
+        { title: '형식이 없는 휴관일 3,370곳 해석', problem: '"셋째 주 월", "일요일을 제외한 법정공휴일"처럼 도서관마다 표기가 달랐습니다.', solution: '원문을 요일과 주차 규칙으로 바꾸는 해석기를 만들고, 실제 표기로 테스트했습니다.' },
       ],
       did: [
-        ['캐시 정책', '브라우저는 매번 확인하고 CDN만 저장하도록 헤더를 나눠, 오래된 대출 정보가 보이는 문제 해결'],
-        ['장애 대비', '정보나루가 실패하면 Redis에 7일 보관한 결과를 사용. 헛걸음을 만들 수 있는 대출 여부는 제외'],
-        ['공공데이터 결합', '도서관 코드가 서로 다른 두 데이터를 좌표 300m 이내와 이름으로 짝지어 운영시간 연결'],
-        ['좌표 검증', '전국 도서관 주소를 좌표로 바꿔 비교하고, 1km 넘게 어긋난 77곳 보정'],
-        ['공유 화면', '지역, 검색어, 필터를 주소에 담아 링크를 열어도 같은 화면 표시'],
-        ['데이터 갱신', 'GitHub Actions가 매달 공휴일 데이터를 자동으로 갱신'],
+        ['API 통합', 'Vercel Functions로 API 키를 숨기고, 정보나루와 카카오의 응답을 하나로 합쳐 전달'],
+        ['장애 대비', 'Redis에 지난 결과를 7일 보관해, 정보나루가 실패해도 검색과 도서관 목록 표시'],
+        ['오늘 운영 여부', '도서관 코드가 다른 두 공공데이터를 좌표와 이름으로 짝지어 운영시간 연결'],
+        ['자동 테스트', 'Vitest와 Playwright 테스트를 GitHub Actions로 푸시마다 실행'],
       ],
     },
     problem:
@@ -219,6 +221,8 @@ export function isClosedOn(rules: Rule[], date: DayParts) {
       { src: memoirAdminInquiry, caption: '받은 문의와 답장 대화: 회원은 실시간 대화로, 비회원은 메일 속 링크로 이어 씀. 예시 데이터', width: 1280, height: 800 },
     ],
     tech: {
+      intro: '메모를 트리로 정리하고 검색하는 웹앱입니다.',
+      shot: { src: memoirSync, alt: '휴대폰에서 체크한 할 일이 PC 화면에도 바로 반영된 memoir' },
       core: 'React / Supabase / PostgreSQL / WebSocket',
       stack: [
         ['화면', 'React 19, TypeScript, TipTap, IndexedDB, Service Worker'],
@@ -233,17 +237,15 @@ export function isClosedOn(rules: Rule[], date: DayParts) {
         { name: 'Realtime', role: '다른 기기에 알림', parts: ['회원별 비공개 채널', '내용 없는 신호'] },
       ],
       points: [
-        { title: '50만 건 검색을 1,337ms에서 27ms로', problem: '실행 계획을 보니 LIKE는 전체 건수 세기가, FULLTEXT는 사용자 조건이 없는 인덱스가 느렸습니다. (Spring/MySQL로 만든 첫 버전에서 측정)', solution: '건수를 1,000건까지만 세고, 검색 조건과 단어 빈도에 따라 두 방식 중 빠른 쪽을 고르게 했습니다.' },
-        { title: '실시간 동기화에서 내용이 새지 않게', problem: '웹소켓에 메모를 실으면 채널 권한 실수 하나로 남의 메모가 보일 수 있습니다.', solution: 'DB 트리거는 "바뀌었다"는 신호만 보내고, 화면은 RLS 검사를 거쳐 다시 읽습니다. 문장 단위 트리거라 메모 100개를 옮겨도 신호는 한 번입니다.' },
-        { title: '오프라인에서 고친 메모의 충돌 처리', problem: '인터넷 없이 고친 메모를 나중에 보내면 다른 기기에서 고친 내용을 덮어쓸 수 있습니다.', solution: '편집을 시작한 시점의 서버 수정 시각을 함께 보냅니다. 그사이 바뀌었으면 충돌 사본을 만들어 둘 다 남깁니다.' },
+        { title: '50만 건 검색을 1,337ms에서 27ms로', problem: '실행 계획을 보니 전체 건수를 세는 단계와 사용자 조건이 없는 FULLTEXT 인덱스가 느렸습니다.', solution: '건수는 1,000건까지만 세고, 단어 빈도에 따라 LIKE와 FULLTEXT 중 빠른 쪽을 고르게 했습니다. (Spring/MySQL로 만든 첫 버전)' },
+        { title: '웹소켓으로 메모가 새지 않게', problem: '웹소켓에 메모를 실으면 채널 권한 실수 하나로 남의 메모가 보일 수 있습니다.', solution: 'DB 트리거가 "바뀌었다"는 신호만 보내고, 화면은 RLS 검사를 거쳐 다시 읽게 했습니다.' },
+        { title: '오프라인에서 고친 메모의 충돌 처리', problem: '나중에 보낸 메모가 다른 기기에서 고친 내용을 덮어쓸 수 있습니다.', solution: '편집을 시작한 시점의 서버 수정 시각과 비교해, 그사이 바뀌었으면 사본을 만들어 둘 다 남깁니다.' },
       ],
       did: [
-        ['권한과 규칙', '모든 테이블에 RLS를 걸고, 섹션 순환 금지 같은 규칙은 트리거로, 여러 줄 변경은 PL/pgSQL 함수 하나(트랜잭션 하나)로 처리'],
-        ['백엔드 전환', '무료 배포 조건에 맞춰 배포 방법 4가지를 비교하고 Spring Boot/MySQL에서 Supabase로 이전'],
-        ['공유 링크', '서버가 만든 32바이트 난수 키를 주소의 # 뒤에 둬 서버 기록에 남지 않고, 링크를 끄면 바로 차단'],
-        ['그림 저장', '비공개 저장소에 두고 기한이 있는 서명 주소로만 표시, 형식과 1인 50MB 한도는 Edge Function에서 확인'],
-        ['관리자 화면', '인증 앱 2단계 인증(TOTP)을 마친 로그인에서만 DB 함수와 실시간 채널 허용'],
-        ['운영 자동화', 'GitHub Actions가 매일 쓰지 않는 그림을 지우고 DB와 그림을 암호화해 백업'],
+        ['실시간 동기화', '웹소켓(Supabase Realtime)으로 PC에서 고친 메모를 휴대폰에 새로 고침 없이 반영'],
+        ['오프라인 편집', 'IndexedDB에 먼저 저장하고, 연결되면 밀린 변경을 차례로 전송'],
+        ['데이터 권한', 'PostgreSQL RLS로 모든 테이블에서 본인 데이터만 조회하고 수정'],
+        ['백엔드 전환', '무료로 쓸 서버를 구하지 못해 Spring Boot/MySQL을 Supabase로 옮기고, 서비스 로직을 트리거와 PL/pgSQL 함수로 이전'],
       ],
     },
     problem:
