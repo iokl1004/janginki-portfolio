@@ -169,9 +169,9 @@ export default function Home() {
             <div className="specs">
               {personal.map((p) => <ProjectSpec key={p.id} p={p} />)}
             </div>
-            {/* 대표 프로젝트가 먼저 읽히도록 강의 실습은 접어 둠 */}
+            {/* 대표 프로젝트가 먼저 읽히도록 작은 프로젝트는 접어 둠 */}
             <details className="practice">
-              <summary className="practice__head">강의와 독학으로 만든 실습 <span className="muted">{personalProjects.length}개</span></summary>
+              <summary className="practice__head">독학하며 만든 작은 프로젝트 <span className="muted">{personalProjects.length}개</span></summary>
               <ul className="rows practice__list">
                 {personalProjects.map((pp) => (
                   <li key={pp.title}>

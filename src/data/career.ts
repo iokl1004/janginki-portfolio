@@ -5,8 +5,9 @@ export type Work = {
   period: string
   share: string
   stack: string[]
-  did: [string, string][] // [머리말, 내용]
-  solved?: { problem: string; solution: string; result: string }
+  did?: [string, string][] // [머리말, 내용]
+  line?: string // 짧게 보여 줄 프로젝트: 한두 문장. did 대신 씁니다
+  solved?: { problem: string; why?: string; solution: string; result: string } // why: 다른 방법 대신 이 방법을 고른 이유
 }
 
 export type Job = { company: string; role: string; period: string; summary: string; works: Work[] }
@@ -26,6 +27,7 @@ export const jobs: Job[] = [
         stack: ['Java 11', 'Spring', 'JPA', 'MyBatis', 'PostgreSQL', 'IBSheet', 'Crownix Report'],
         solved: {
           problem: '전 사원 월 급여 조회에 평균 8초가 걸렸습니다. 서버 로그에서 사원마다 같은 쿼리가 반복되는 JPA N+1을 확인했습니다.',
+          why: 'JPA fetch join은 컬렉션 여러 개를 함께 가져오기 어렵고 페이징에도 제약이 있어, 조인과 조건을 SQL로 직접 조정할 수 있는 MyBatis를 골랐습니다.',
           solution: 'MyBatis 조인 쿼리 한 번으로 바꾸고, 실행 계획에서 풀 스캔이 나던 조건 컬럼에 인덱스를 추가했습니다. 화면은 서버 페이징으로 보이는 구간만 요청합니다.',
           result: '평균 응답 8초 → 2.4초. 기존 쿼리와 전 사원 금액을 대조해 불일치 0건을 확인한 뒤 배포했습니다.',
         },
@@ -65,12 +67,16 @@ export const jobs: Job[] = [
         title: '코스모신소재 인사/급여/근태/평가/채용 모듈 구축',
         period: '2022.07 ~ 2023.04',
         share: 'ERP 개발자, 기여도 30%',
-        stack: ['Java', 'Spring', 'JPA', 'MyBatis', 'MS-SQL', 'MyBuilder'],
+        stack: ['Java', 'Spring', 'JPA', 'MyBatis', 'MS-SQL 프로시저', 'MyBuilder'],
+        solved: {
+          problem: '인사, 급여, 근태, 평가, 채용 데이터를 한곳에서 관리할 시스템이 필요했고, 급여는 공제, 연말정산, 상여금까지 이어서 처리해야 했습니다.',
+          solution: '직원 정보, 근태, 평가 데이터를 통합하고 공제 항목을 반영해 급여를 자동으로 계산하게 했습니다. 조직도와 직급에 따라 볼 수 있는 범위도 나눴습니다.',
+          result: '종료 후 고객 설문에서 업무 효율 약 60% 개선. 직원 약 300명 규모를 10개월 동안 구축했고, 납기가 촉박한 프로그램도 기한 안에 인도했습니다.',
+        },
         did: [
-          ['급여', '공제 항목을 반영한 급여 자동 계산, 연말정산과 상여금 지급 흐름 개선'],
-          ['권한', '조직도와 직급에 따라 볼 수 있는 범위를 나누는 권한 관리 추가'],
-          ['구축부터 안정화까지', '직원 약 300명 규모를 10개월 동안 기획, 개발, 테스트하고 사용자 피드백 개선을 주도'],
-          ['고객 설문', '납기가 촉박한 프로그램을 기한 내 인도, 종료 후 설문에서 업무 효율 약 60% 개선'],
+          ['프로시저 튜닝', '직장 선배에게 SQL 피드백을 받아 급여/근태 프로시저 개선. 인덱스 컬럼에 함수를 쓴 조건을 없애고, 반복되는 서브쿼리를 한 번의 조회로 합치고, 상관 서브쿼리를 조인과 EXISTS로 변경'],
+          ['급여', '연말정산과 상여금 지급 흐름 개선'],
+          ['구축부터 안정화까지', '기획, 개발, 테스트, 운영 안정화에 참여하고 사용자 교육과 피드백 반영까지 진행'],
         ],
       },
       {
@@ -79,10 +85,7 @@ export const jobs: Job[] = [
         period: '2023.10 ~ 2024.02',
         share: 'ERP 개발자, 기여도 30%, Nexacro 화면 설계 주도',
         stack: ['Java', 'MyBatis', 'Nexacro', 'Oracle 11g'],
-        did: [
-          ['점수 산정', '협회 인사 정책에 맞춘 평가 지표와 상사/동료/자기 다면 평가 점수 계산 로직 개발'],
-          ['전산화', '수작업이던 평가를 입력, 점수 계산, 보고서 출력까지 시스템 안에서 처리'],
-        ],
+        line: '수작업이던 인사평가를 입력, 상사/동료/자기 다면 평가 점수 계산, 보고서 출력까지 시스템 안에서 처리하게 했습니다.',
       },
       {
         id: 'nextgen-erp',
@@ -90,10 +93,7 @@ export const jobs: Job[] = [
         period: '2023.05 ~ 2023.12',
         share: 'ERP 개발자, 기여도 30%, 정식 오픈 전',
         stack: ['Spring Boot', 'JPA', 'MyBatis', 'MS-SQL', 'REST API', 'Git'],
-        did: [
-          ['연동', '다른 시스템과 주고받는 REST API 설계'],
-          ['모듈 연계', '성과 평가 결과를 급여 계산에 반영하고, 출퇴근/연차/휴가/근태 승인 흐름 개발'],
-        ],
+        line: '출퇴근, 연차/휴가, 근태 승인 흐름을 개발하고 성과 평가 결과를 급여 계산에 반영했습니다. 다른 시스템과 주고받는 REST API도 설계했습니다.',
       },
       {
         id: 'plantyfarm-erp',
@@ -101,10 +101,7 @@ export const jobs: Job[] = [
         period: '2022.11 ~ 2023.02',
         share: 'ERP 개발자, 기여도 20%',
         stack: ['K-Studio', 'MS-SQL'],
-        did: [
-          ['재고', '부서별 수불 관리와 실시간 재고 조회 개발'],
-          ['영업', '고객 주문부터 출고까지 한 흐름으로 처리하는 화면과 매출 분석 화면 개발'],
-        ],
+        line: '고객 주문부터 출고까지 한 흐름으로 처리하는 화면과 부서별 수불, 실시간 재고 조회, 매출 분석 화면을 개발했습니다.',
       },
       {
         id: 'cosmo-hr',
@@ -112,10 +109,7 @@ export const jobs: Job[] = [
         period: '2023.05 ~ 2024.02',
         share: '운영과 기능 개선',
         stack: ['Java', 'Spring', 'JPA', 'MyBatis', 'MS-SQL'],
-        did: [
-          ['기준 변경 대응', '연말정산 로직 개선, 급여 계산 기준 변경 반영'],
-          ['자동화', '반복 업무를 자동화해 처리 속도 평균 20% 이상 개선(사용자 설문 기준)'],
-        ],
+        line: '반복 업무를 자동화해 처리 속도를 평균 20% 이상 개선했습니다(사용자 설문 기준). 연말정산 로직과 급여 계산 기준 변경도 반영했습니다.',
       },
       {
         id: 'toray-sap-export',
@@ -123,10 +117,7 @@ export const jobs: Job[] = [
         period: '2024.03 ~ 2024.07',
         share: '운영과 개발',
         stack: ['SAP S/4HANA', 'ABAP'],
-        did: [
-          ['오류 분석', '수출 데이터 처리와 인터페이스 오류의 원인을 찾아 ABAP 코드 수정'],
-          ['수출 서류', '서류 자동 생성 기능 개선, 거래처 정보와 출력폼 오류 정비'],
-        ],
+        line: '수출 데이터 처리와 인터페이스 오류의 원인을 찾아 ABAP 코드를 수정하고, 수출 서류 자동 생성 기능을 개선했습니다.',
       },
     ],
   },
