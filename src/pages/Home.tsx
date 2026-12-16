@@ -161,6 +161,15 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section" id="career" aria-labelledby="career-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="career-h">경력 <span className="muted">3년 10개월</span></h2>
+            </div>
+            <JobList />
+          </div>
+        </section>
+
         <section className="section" id="work" aria-labelledby="work-h">
           <div className="wrap">
             <div className="section-head">
@@ -186,15 +195,6 @@ export default function Home() {
                 ))}
               </ul>
             </details>
-          </div>
-        </section>
-
-        <section className="section" id="career" aria-labelledby="career-h">
-          <div className="wrap">
-            <div className="section-head">
-              <h2 id="career-h">경력 <span className="muted">3년 10개월</span></h2>
-            </div>
-            <JobList />
           </div>
         </section>
 
